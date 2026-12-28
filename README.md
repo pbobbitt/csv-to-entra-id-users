@@ -4,7 +4,7 @@
 
 <p align="center"><img src="assets/demo.gif" width="100%" alt="Azure shows that Jace and Liliana have accounts and Chandra and Gideon don't. The script checks all four from a CSV. It skips Jace, who already has an account, and skips Liliana, whose address is an alias. It creates Chandra and Gideon, who then show up in Azure. After the undo, both are gone and Jace is still there."></p>
 
-<p align="center"><i>A real run on my test tenant: one person already there, one found by an alias, and two created, then removed. Trimmed, with pauses on the results and sign-in details blurred.</i></p>
+<p align="center"><i>A real run on my test tenant: one person already there, one found by an alias, and two created, then removed.</i></p>
 
 <p align="center">
 <img src="https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white" alt="Python">
@@ -62,12 +62,6 @@ My first versions did check for other addresses, but in the wrong place. I was r
 | Accounts are created without a license | They can be set up before licenses are bought | Someone still has to assign a license before the person gets email |
 | It asks before making changes | I'd rather read the report than fix a mistake | It can't run on its own on a schedule |
 | Passwords are shown on screen | There's no password file left behind | I have to copy them before closing the window |
-
-## AI was my mentor, and I kept it on topic
-
-I used AI for guidance while I built this, and later to help refactor it. I set the direction and wrote a lot of the core logic myself.
-
-When I asked it for code, it often went way past what I asked for. So a lot of my work was stripping that back, checking that each change still did the job this script is for, and making sure it didn't add extra features or delete parts that already worked.
 
 ## Try it
 
