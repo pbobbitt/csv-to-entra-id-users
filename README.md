@@ -1,0 +1,125 @@
+# CSV to Microsoft 365 Users
+
+**Turns a spreadsheet of new people into Microsoft 365 accounts, without clicking through the admin center for each one.** It checks who already has an account first, and nothing changes until I say yes.
+
+<p align="center"><img src="assets/demo.gif" width="100%" alt="Azure shows that Jace and Liliana have accounts and Chandra and Gideon don't. The script checks all four from a CSV. It skips Jace, who already has an account, and skips Liliana, whose address is an alias. It creates Chandra and Gideon, who then show up in Azure. After the undo, both are gone and Jace is still there."></p>
+
+<p align="center"><i>A real run on my test tenant: one person already there, one found by an alias, and two created, then removed. Trimmed, with pauses on the results and sign-in details blurred.</i></p>
+
+<p align="center">
+<img src="https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white" alt="Python">
+<img src="https://img.shields.io/badge/Microsoft%20Graph-0078D4?style=flat" alt="Microsoft Graph">
+<img src="https://img.shields.io/badge/Entra%20ID-0078D4?style=flat" alt="Entra ID">
+</p>
+
+## I kept typing the same thing
+
+I often get a list of new people to add to Microsoft 365, and adding them by hand means filling in the same form over and over. Nobody assigned this. I saw a common task and wondered if I could automate it.
+
+PowerShell would have worked just as well. I had just learned Python and read *Automate the Boring Stuff with Python*, and I was hungry to use it on something real.
+
+## It looks before it creates
+
+The script signs in, reads every account in the tenant, and sorts each person on the list into one of four groups.
+
+<p align="center"><img src="assets/flowchart.png" width="90%" alt="Flow chart. For each person in the CSV, the script checks if the email already exists on the tenant, then if it is an alias, then if the person is still on the starter address (@onmicrosoft). The first two are skipped, the third gets an offer to rename it to the company's domain, and anyone left gets an offer to create an account. It prints a report, asks before renaming and again before creating, then asks whether to keep the changes. No removes the new accounts and puts the old names back."></p>
+
+Then it prints a report. This one uses made-up people:
+
+```text
+1. Primary UPN Matches (Skipped): 1
+      • Jace Beleren <jace.beleren@example.com>
+
+2. [1] found in aliases already (Skipped):
+      • lili.vess@example.com  -->  (Owned by: liliana.vess@example.com)
+
+3. Matches .onmicrosoft.com accounts (Proposed UPN Rename): 1
+      • Current:  chandra.nalaar@contoso.onmicrosoft.com
+        Proposed: chandra.nalaar@example.com
+
+4. Missing from M365 (To Create): 1
+      • Gideon Jura <gideon.jura@example.com>
+```
+
+It asks before it renames anyone, and asks again before it creates anyone. At the end I can keep the changes or undo everything from that run.
+
+## The hard part was aliases
+
+One person can have several email addresses. If the list has `lili.vess@` but Liliana signs in as `liliana.vess@`, a simple comparison says Liliana is missing and tries to make a second account.
+
+My first versions did check for other addresses, but in the wrong place. I was reading a field called `otherMails`, which holds extra contact addresses. The aliases on a Microsoft 365 mailbox are in `proxyAddresses`. Now the script reads that one and remembers who owns each alias, so the report can say whose account it is.
+
+## There's no saved password to leak
+
+* **Signing in:** the script shows a code, and I enter it on Microsoft's own sign-in page. My password and MFA never go through the script.
+* **New accounts:** each one gets its own random temporary password, shown once, and has to change it at first sign-in.
+* **Real lists stay private:** Git ignores every CSV except the made-up samples.
+
+## What it doesn't do
+
+| What I chose | Why | What I give up |
+|---|---|---|
+| Accounts are created without a license | They can be set up before licenses are bought | Someone still has to assign a license before the person gets email |
+| It asks before making changes | I'd rather read the report than fix a mistake | It can't run on its own on a schedule |
+| Passwords are shown on screen | There's no password file left behind | I have to copy them before closing the window |
+
+## AI was my mentor, and I kept it on topic
+
+I used AI for guidance while I built this, and later to help refactor it. I set the direction and wrote a lot of the core logic myself.
+
+When I asked it for code, it often went way past what I asked for. So a lot of my work was stripping that back, checking that each change still did the job this script is for, and making sure it didn't add extra features or delete parts that already worked.
+
+## Try it
+
+Use a test tenant first. You need Python and an admin account that can create users.
+
+<details><summary><b>Run it</b></summary>
+
+On Windows, in PowerShell:
+
+```powershell
+python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python main.py
+```
+
+On Linux or Mac:
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python main.py
+```
+
+It asks for your tenant's domain and the path to your CSV. Start with `sample_users.csv`, and change `example.com` to a domain your tenant owns.
+
+The CSV needs these three columns, which match a Google Workspace user export:
+
+```text
+First Name [Required],Last Name [Required],Email Address [Required]
+```
+
+</details>
+
+<details><summary><b>Where everything lives</b></summary>
+
+| File | What it does |
+|---|---|
+| `main.py` | Asks the questions, prints the report, and handles the undo |
+| `csv_handler.py` | Reads and cleans up the CSV |
+| `matching.py` | Sorts each person into one of the four groups |
+| `graph_service.py` | Signs in and talks to Microsoft Graph |
+| `tests/` | Tests that run without signing in |
+| `live_tests/` | Two small checks against a real test tenant |
+
+</details>
+
+<details><summary><b>Run the tests</b></summary>
+
+```bash
+python -m unittest discover -s tests
+```
+
+They cover messy CSV files and all four groups. None of them touch a real tenant.
+
+</details>

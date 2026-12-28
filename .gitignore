@@ -1,0 +1,11 @@
+__pycache__/
+.venv/
+venv/
+
+# Real user lists never go to GitHub, only the made-up samples
+*.csv
+!sample_users.csv
+!tests/test_users.csv
+
+# Raw recordings stay on my PC
+*.mp4
