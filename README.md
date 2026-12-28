@@ -1,6 +1,6 @@
-# CSV to Microsoft 365 Users
+# CSV to Entra ID Users
 
-**Turns a spreadsheet of new people into Microsoft 365 accounts, without clicking through the admin center for each one.** It checks who already has an account first, and nothing changes until I say yes.
+**Turns a spreadsheet of new people into Entra ID accounts, without clicking through the admin center for each one.** It checks who already has an account first, and nothing changes until I say yes.
 
 [![LinkedIn](https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/linkedin-profile.svg)](https://www.linkedin.com/in/patrickbobbitt) [![Email](https://img.shields.io/badge/Email-Contact_Me-red?style=flat-square&logo=gmail)](mailto:patrickbobbitt.tech+github@gmail.com) [![My top certifications](https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/top-certs.svg)](https://www.credly.com/users/patrick-bobbitt)
 
