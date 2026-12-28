@@ -2,14 +2,16 @@
 
 **Turns a spreadsheet of new people into Microsoft 365 accounts, without clicking through the admin center for each one.** It checks who already has an account first, and nothing changes until I say yes.
 
+[![LinkedIn](https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/linkedin-profile.svg)](https://www.linkedin.com/in/patrickbobbitt) [![Email](https://img.shields.io/badge/Email-Contact_Me-red?style=flat-square&logo=gmail)](mailto:patrickbobbitt.tech+github@gmail.com) [![My top certifications](https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/top-certs.svg)](https://github.com/pbobbitt)
+
 <p align="center"><img src="assets/demo.gif" width="100%" alt="Azure shows that Jace and Liliana have accounts and Chandra and Gideon don't. The script checks all four from a CSV. It skips Jace, who already has an account, and skips Liliana, whose address is an alias. It creates Chandra and Gideon, who then show up in Azure. After the undo, both are gone and Jace is still there."></p>
 
 <p align="center"><i>A real run on my test tenant: one person already there, one found by an alias, and two created, then removed.</i></p>
 
 <p align="center">
 <img src="https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white" alt="Python">
-<img src="https://img.shields.io/badge/Microsoft%20Graph-0078D4?style=flat" alt="Microsoft Graph">
-<img src="https://img.shields.io/badge/Entra%20ID-0078D4?style=flat" alt="Entra ID">
+<img src="https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/microsoft-graph.svg" alt="Microsoft Graph">
+<img src="https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/entra-id.svg" alt="Entra ID">
 </p>
 
 ## I kept typing the same thing
@@ -117,3 +119,9 @@ python -m unittest discover -s tests
 They cover messy CSV files and all four groups. None of them touch a real tenant.
 
 </details>
+
+## Let's connect
+
+I'm always happy to talk about cloud, networking or homelabs.
+
+[![LinkedIn](https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/linkedin-profile.svg)](https://www.linkedin.com/in/patrickbobbitt) [![Email](https://img.shields.io/badge/Email-Contact_Me-red?style=flat-square&logo=gmail)](mailto:patrickbobbitt.tech+github@gmail.com)
