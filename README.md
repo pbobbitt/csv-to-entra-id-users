@@ -2,16 +2,16 @@
 
 **Turns a spreadsheet of new people into Entra ID accounts, without clicking through the admin center for each one.** It checks who already has an account first, and nothing changes until I say yes.
 
-[![LinkedIn](https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/linkedin-profile.svg)](https://www.linkedin.com/in/patrickbobbitt) [![Email](https://img.shields.io/badge/Email-Contact_Me-red?style=flat-square&logo=gmail)](mailto:patrickbobbitt.tech+github@gmail.com) [![My top certifications](https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/top-certs.svg)](https://www.credly.com/users/patrick-bobbitt)
+<a href="https://www.linkedin.com/in/patrickbobbitt"><img src="https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/linkedin-profile.png" height="20" alt="LinkedIn"></a> <a href="mailto:patrickbobbitt.tech+github@gmail.com"><img src="https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/email.png" height="20" alt="Email"></a> <a href="https://www.credly.com/users/patrick-bobbitt"><img src="https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/top-certs.png" height="20" alt="My top certifications"></a>
 
 <p align="center"><img src="assets/demo.gif" width="100%" alt="Azure shows that Jace and Liliana have accounts and Chandra and Gideon don't. The script checks all four from a CSV. It skips Jace, who already has an account, and skips Liliana, whose address is an alias. It creates Chandra and Gideon, who then show up in Azure. After the undo, both are gone and Jace is still there."></p>
 
 <p align="center"><i>A real run on my test tenant: one person already there, one found by an alias, and two created, then removed.</i></p>
 
 <p align="center">
-<img src="https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white" alt="Python">
-<img src="https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/microsoft-graph.svg" alt="Microsoft Graph">
-<img src="https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/entra-id.svg" alt="Entra ID">
+<img src="https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/python.png" height="20" alt="Python">
+<img src="https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/microsoft-graph.png" height="20" alt="Microsoft Graph">
+<img src="https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/entra-id.png" height="20" alt="Entra ID">
 </p>
 
 ## I kept typing the same thing
@@ -124,4 +124,4 @@ They cover messy CSV files and all four groups. None of them touch a real tenant
 
 I'm always happy to talk about cloud, networking or homelabs.
 
-[![LinkedIn](https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/linkedin-profile.svg)](https://www.linkedin.com/in/patrickbobbitt) [![Email](https://img.shields.io/badge/Email-Contact_Me-red?style=flat-square&logo=gmail)](mailto:patrickbobbitt.tech+github@gmail.com)
+<a href="https://www.linkedin.com/in/patrickbobbitt"><img src="https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/linkedin-profile.png" height="20" alt="LinkedIn"></a> <a href="mailto:patrickbobbitt.tech+github@gmail.com"><img src="https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/email.png" height="20" alt="Email"></a>
