@@ -2,7 +2,7 @@
 
 **Turns a spreadsheet of new people into Microsoft 365 accounts, without clicking through the admin center for each one.** It checks who already has an account first, and nothing changes until I say yes.
 
-[![LinkedIn](https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/linkedin-profile.svg)](https://www.linkedin.com/in/patrickbobbitt) [![Email](https://img.shields.io/badge/Email-Contact_Me-red?style=flat-square&logo=gmail)](mailto:patrickbobbitt.tech+github@gmail.com) [![My top certifications](https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/top-certs.svg)](https://github.com/pbobbitt)
+[![LinkedIn](https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/linkedin-profile.svg)](https://www.linkedin.com/in/patrickbobbitt) [![Email](https://img.shields.io/badge/Email-Contact_Me-red?style=flat-square&logo=gmail)](mailto:patrickbobbitt.tech+github@gmail.com) [![My top certifications](https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/top-certs.svg)](https://www.credly.com/users/patrick-bobbitt)
 
 <p align="center"><img src="assets/demo.gif" width="100%" alt="Azure shows that Jace and Liliana have accounts and Chandra and Gideon don't. The script checks all four from a CSV. It skips Jace, who already has an account, and skips Liliana, whose address is an alias. It creates Chandra and Gideon, who then show up in Azure. After the undo, both are gone and Jace is still there."></p>
 
