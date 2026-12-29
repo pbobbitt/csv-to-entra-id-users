@@ -69,7 +69,7 @@ My first versions did check for other addresses, but in the wrong place. I was r
 
 Use a test tenant first. You need Python and an admin account that can create users.
 
-<details><summary><b>Run it</b></summary>
+<details><summary><picture><img src="assets/plus.png" height="18" align="absmiddle" alt=""></picture> <b>Run it</b></summary>
 
 On Windows, in PowerShell:
 
@@ -97,7 +97,7 @@ First Name [Required],Last Name [Required],Email Address [Required]
 
 </details>
 
-<details><summary><b>Where everything lives</b></summary>
+<details><summary><picture><img src="assets/plus.png" height="18" align="absmiddle" alt=""></picture> <b>Where everything lives</b></summary>
 
 | File | What it does |
 |---|---|
@@ -110,7 +110,7 @@ First Name [Required],Last Name [Required],Email Address [Required]
 
 </details>
 
-<details><summary><b>Run the tests</b></summary>
+<details><summary><picture><img src="assets/plus.png" height="18" align="absmiddle" alt=""></picture> <b>Run the tests</b></summary>
 
 ```bash
 python -m unittest discover -s tests
