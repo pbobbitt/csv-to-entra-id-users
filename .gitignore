@@ -9,3 +9,7 @@ venv/
 
 # Raw recordings stay on my PC
 *.mp4
+
+# Editable diagrams stay on my PC
+*.drawio
+*.excalidraw*
