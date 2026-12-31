@@ -11,6 +11,7 @@ import requests
 CLIENT_ID = "14d82eec-204b-4c2f-b7e8-296a70dab67e"
 GRAPH_ENDPOINT = "https://graph.microsoft.com/v1.0"
 SCOPES = ["https://graph.microsoft.com/User.ReadWrite.All"]
+TIMEOUT = 30  # Seconds to wait on a dead connection before giving up
 
 
 def make_temp_password(length: int = 16) -> str:
@@ -103,7 +104,7 @@ class MSGraphService:
         onmicrosoft_users = {}
 
         while url:
-            resp = requests.get(url, headers=self._headers())
+            resp = requests.get(url, headers=self._headers(), timeout=TIMEOUT)
             resp.raise_for_status()
             data = resp.json()
 
@@ -154,7 +155,7 @@ class MSGraphService:
         """Updates an existing account's userPrincipalName (HTTP PATCH)."""
         url = f"{GRAPH_ENDPOINT}/users/{user_id_or_upn}"
         payload = {"userPrincipalName": new_upn}
-        resp = requests.patch(url, headers=self._headers(), json=payload)
+        resp = requests.patch(url, headers=self._headers(), json=payload, timeout=TIMEOUT)
         # Graph API returns HTTP 204 No Content on successful patch
         if resp.status_code == 204:
             return True, None
@@ -185,11 +186,11 @@ class MSGraphService:
                 "password": temp_password,
             },
         }
-        resp = requests.post(url, headers=self._headers(), json=payload)
+        resp = requests.post(url, headers=self._headers(), json=payload, timeout=TIMEOUT)
         return resp.status_code == 201, resp.json()
 
     def delete_user(self, user_id_or_upn: str):
         """Deletes a user from Entra ID."""
         url = f"{GRAPH_ENDPOINT}/users/{user_id_or_upn}"
-        resp = requests.delete(url, headers=self._headers())
+        resp = requests.delete(url, headers=self._headers(), timeout=TIMEOUT)
         return resp.status_code == 204

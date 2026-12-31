@@ -1,4 +1,5 @@
 import sys
+import requests
 from csv_handler import parse_csv
 from graph_service import MSGraphService, make_temp_password
 from matching import sort_users
@@ -78,6 +79,7 @@ def main():
     # --------------------------------------------------
     # PHASE 1: PROCESS UPN RENAMES
     # --------------------------------------------------
+    stopped_on = None  # The person a rename or create call broke on, if any
     renamed_accounts = []  # Tracks {"id": ..., "old_upn": ..., "new_upn": ...}
 
     if to_update_upn:
@@ -92,7 +94,12 @@ def main():
         if confirm_update in ("y", "yes"):
             print("\nUpdating UPNs in Entra ID...")
             for u in to_update_upn:
-                success, res = graph.update_user_upn(u["id"], u["email"])
+                try:
+                    success, res = graph.update_user_upn(u["id"], u["email"])
+                except requests.RequestException as e:
+                    stopped_on = u["current_upn"]
+                    print(f"  [STOPPED] {stopped_on}: {type(e).__name__}")
+                    break
                 if success:
                     print(f"  [UPDATED] {u['current_upn']}  -->  {u['email']}")
                     renamed_accounts.append(
@@ -113,7 +120,7 @@ def main():
     # --------------------------------------------------
     newly_created = []
 
-    if to_create_users:
+    if to_create_users and not stopped_on:
         confirm_create = (
             input(
                 f"\nDo you want to create these {len(to_create_users)} missing users in M365 (Unlicensed)? (y/n): "
@@ -127,9 +134,14 @@ def main():
             print("Save these passwords now. They are only shown once.")
             for u in to_create_users:
                 password = make_temp_password()
-                success, res = graph.create_user(
-                    u["first_name"], u["last_name"], u["email"], password
-                )
+                try:
+                    success, res = graph.create_user(
+                        u["first_name"], u["last_name"], u["email"], password
+                    )
+                except requests.RequestException as e:
+                    stopped_on = u["email"]
+                    print(f"  [STOPPED] {stopped_on}: {type(e).__name__}")
+                    break
                 if success:
                     print(f"  [CREATED] {u['email']}  temporary password: {password}")
                     newly_created.append(u["email"])
@@ -142,7 +154,14 @@ def main():
     # --------------------------------------------------
     # POST-ACTION REVIEW & ROLLBACK SAFETY NET
     # --------------------------------------------------
+    if stopped_on:
+        print(f"\nThe connection failed on {stopped_on}, so no more changes were made.")
+        print("That last change may still have gone through. Check that account by hand.")
+
     if not renamed_accounts and not newly_created:
+        if stopped_on:
+            print("\nThere are no confirmed changes to undo. Session ended.\n")
+            return
         print("\nNo directory modifications were made. Session ended.\n")
         return
 
@@ -173,7 +192,10 @@ def main():
 
             # Revert UPN renames back to their .onmicrosoft.com address
             for item in renamed_accounts:
-                success, _ = graph.update_user_upn(item["id"], item["old_upn"])
+                try:
+                    success, _ = graph.update_user_upn(item["id"], item["old_upn"])
+                except requests.RequestException:
+                    success = False
                 if success:
                     print(f"  [REVERTED] {item['new_upn']}  -->  {item['old_upn']}")
                 else:
@@ -182,7 +204,11 @@ def main():
 
             # Delete only the accounts that were created in this session
             for email in newly_created:
-                if graph.delete_user(email):
+                try:
+                    deleted = graph.delete_user(email)
+                except requests.RequestException:
+                    deleted = False
+                if deleted:
                     print(f"  [DELETED]  {email}")
                 else:
                     print(f"  [FAILED]   Could not remove: {email}")
@@ -192,6 +218,8 @@ def main():
                 print(f"\nRollback finished, but {failed} change(s) need fixing by hand.\n")
             else:
                 print("\nRollback complete.\n")
+            if stopped_on:
+                print(f"The undo did not touch {stopped_on}. Check that account by hand.\n")
             break
 
         else:

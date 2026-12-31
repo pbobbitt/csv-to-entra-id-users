@@ -1,6 +1,6 @@
 # CSV to Entra ID Users
 
-**Turns a spreadsheet of new people into Entra ID accounts, without clicking through the admin center for each one.** It checks who already has an account first, and nothing changes until I say yes.
+**Turns a spreadsheet of new people into Entra ID accounts, without clicking through the admin center for each one.** It checks who already has an account first, nothing changes until I say yes, and I can undo the whole run at the end.
 
 <a href="https://www.linkedin.com/in/patrickbobbitt"><img src="https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/linkedin-profile.png" height="20" alt="LinkedIn"></a> <a href="mailto:patrickbobbitt.tech+github@gmail.com"><img src="https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/email.png" height="20" alt="Email"></a> <a href="https://www.credly.com/users/patrick-bobbitt"><img src="https://raw.githubusercontent.com/pbobbitt/pbobbitt/main/assets/badges/top-certs.png" height="20" alt="My top certifications"></a>
 
@@ -116,7 +116,7 @@ First Name [Required],Last Name [Required],Email Address [Required]
 python -m unittest discover -s tests
 ```
 
-They cover messy CSV files and all four groups. None of them touch a real tenant.
+They cover messy CSV files, all four groups, and a connection that drops partway through a run or its undo. None of them touch a real tenant.
 
 </details>
 
